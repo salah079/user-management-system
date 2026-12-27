@@ -1,11 +1,18 @@
 
 package com.example.user_management.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class User {
 
     private Integer id;
     private String username;
     private String email;
+
+    @JsonIgnore
+    private String password;
+
+    private String role;
 
     public User() {
     }
@@ -14,6 +21,7 @@ public class User {
         this.id = id;
         this.username = username;
         this.email = email;
+        this.role = "USER";
     }
 
     public Integer getId() {
@@ -38,5 +46,22 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    @JsonIgnore
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

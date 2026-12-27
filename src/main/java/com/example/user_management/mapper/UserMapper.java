@@ -9,24 +9,33 @@ import java.util.List;
 @Mapper
 public interface UserMapper {
 
-    // Display all users
     @Select("SELECT * FROM users")
     List<User> findAll();
 
-    // Find a user by ID
     @Select("SELECT * FROM users WHERE id = #{id}")
     User findById(Integer id);
 
-    // Add a new user
+    @Select("SELECT * FROM users WHERE username = #{username}")
+    User findByUsername(String username);
+
     @Insert("INSERT INTO users(username, email) VALUES(#{username}, #{email})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(User user);
 
-    // Update user information
-    @Update("UPDATE users SET username = #{username}, email = #{email} WHERE id = #{id}")
+    @Insert("""
+        INSERT INTO users(username, email, password, role)
+        VALUES(#{username}, #{email}, #{password}, #{role})
+        """)
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    int insertRegisteredUser(User user);
+
+    @Update("""
+        UPDATE users
+        SET username = #{username}, email = #{email}
+        WHERE id = #{id}
+        """)
     int update(User user);
 
-    // Delete a user
     @Delete("DELETE FROM users WHERE id = #{id}")
     int delete(Integer id);
 }
