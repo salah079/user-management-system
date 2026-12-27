@@ -5,6 +5,7 @@ import com.example.user_management.entity.User;
 import com.example.user_management.service.UserService;
 
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -19,35 +20,42 @@ public class UserController {
         this.userService = userService;
     }
 
-    // Display all users
+    // USER and ADMIN can view all users
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping
     public List<User> getAllUsers() {
         return userService.getAllUsers();
     }
 
-    // Find user by ID
+    // USER and ADMIN can view a user by ID
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/{id}")
     public User getUserById(@PathVariable Integer id) {
         return userService.getUserById(id);
     }
 
-    // Add a new user
+    // Only ADMIN can add users
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public String addUser(@RequestBody User user) {
         userService.addUser(user);
         return "User added successfully";
     }
 
-    // Update user
+    // Only ADMIN can update users
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
-    public String updateUser(@PathVariable Integer id,
-                             @RequestBody User user) {
+    public String updateUser(
+            @PathVariable Integer id,
+            @RequestBody User user) {
+
         user.setId(id);
         userService.updateUser(user);
         return "User updated successfully";
     }
 
-    // Delete user
+    // Only ADMIN can delete users
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public String deleteUser(@PathVariable Integer id) {
         userService.deleteUser(id);
